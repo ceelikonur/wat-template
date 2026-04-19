@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Task Queue Schema",
+  "description": "Queue for incoming tasks to be processed and analyzed for patterns",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "instruction", "created_at"],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique task identifier"
+      },
+      "instruction": {
+        "type": "string",
+        "description": "Task description or instruction"
+      },
+      "created_at": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 timestamp"
+      },
+      "status": {
+        "type": "string",
+        "enum": ["PENDING", "PROCESSING", "COMPLETED", "FAILED"],
+        "default": "PENDING"
+      },
+      "category": {
+        "type": "string",
+        "description": "Optional: task category hint"
+      },
+      "result": {
+        "type": "string",
+        "description": "Task result or output"
+      },
+      "duration_seconds": {
+        "type": "number",
+        "description": "Time taken to complete (for optimization)"
+      },
+      "tags": {
+        "type": "array",
+        "items": { "type": "string" },
+        "description": "User-provided tags for categorization"
+      }
+    }
+  }
+}

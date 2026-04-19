@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "minOccurrences": 3,
+  "similarityThreshold": 0.7,
+  "timeWindowDays": 30,
+  "costBenefitMultiplier": 5,
+  "autoApprove": false,
+  "analysisInterval": "daily",
+  "categories": [
+    "database",
+    "data-processing",
+    "deployment",
+    "testing",
+    "documentation",
+    "code-generation",
+    "api",
+    "file-handling",
+    "security",
+    "optimization"
+  ],
+  "excludePatterns": [
+    "one-time",
+    "unique",
+    "special case",
+    "temporary"
+  ],
+  "notificationEmail": "none"
+}

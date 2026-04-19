@@ -52,6 +52,41 @@ Watcher transitions: `PENDING_CLAUDE` → `PROCESSING` → `COMPLETED` / `FAILED
 
 ---
 
+## Skills System Setup
+
+First-time setup is interactive and easy:
+
+```bash
+bun scripts/setup-skills.ts
+```
+
+This wizard will:
+1. Ask about your workflow (3 questions)
+2. Generate optimized configuration
+3. Show next steps
+
+**Why setup matters**:
+- Tunes pattern detection to your frequency
+- Optimizes token usage (optional Claude API)
+- Sets security limits and budgets
+
+### After Setup
+
+```bash
+# Start using skills
+bun .agents/skill-builder/orchestrator.ts analyze    # Detect patterns
+bun .agents/skill-builder/orchestrator.ts generate   # Create skills
+bun .agents/skill-builder/orchestrator.ts approve {name}  # Activate
+/{skill-name}                                        # Use skill
+```
+
+**Cost**: ~$0.03-0.06/month (with Smart + Token-Efficient mode)
+**Free**: Pattern detection and skill generation (always local)
+
+See `.claude/SETUP_WIZARD.md` for detailed guide.
+
+---
+
 ## Database
 
 Run `sql/schema.sql` to initialize the database. Tables:

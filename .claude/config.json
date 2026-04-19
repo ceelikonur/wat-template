@@ -1,0 +1,6 @@
+{
+  "framework": "WAT",
+  "skills_enabled": true,
+  "auto_memory": true,
+  "description": "Claude configuration for WAT template — skills, workflows, and agent automation"
+}

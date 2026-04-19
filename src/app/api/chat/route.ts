@@ -13,7 +13,10 @@ import path from 'path';
 // ─── MCP Server registry ──────────────────────────────────────────────────
 // Add your MCP servers here. Each entry spawns a local stdio MCP process.
 const MCP_SERVERS: Record<string, { command: string; args: string[]; env?: Record<string, string> }> = {
-    // Example: "my-tool": { command: "npx", args: ["tsx", "scripts/my-mcp.ts"] }
+    "wat-integrations": {
+        command: "npx",
+        args: ["tsx", "scripts/wat-integrations-mcp.ts"],
+    },
 };
 
 export async function POST(req: Request) {
@@ -70,7 +73,7 @@ export async function POST(req: Request) {
             const transport = new StdioClientTransport({
                 command: config.command,
                 args: config.args,
-                env: { ...process.env, ...config.env },
+                env: { ...process.env as Record<string, string>, ...config.env, ...(name === "wat-integrations" ? { WAT_USER_ID: userId } : {}) },
                 cwd: path.join(process.cwd()),
             });
             await client.connect(transport);

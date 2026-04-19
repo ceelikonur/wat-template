@@ -1,0 +1,44 @@
+{
+  "shortcuts": [
+    {
+      "name": "Run type check",
+      "keys": ["ctrl", "shift", "t"],
+      "command": "npx tsc --noEmit"
+    },
+    {
+      "name": "Start dev server",
+      "keys": ["ctrl", "shift", "d"],
+      "command": "npm run dev"
+    },
+    {
+      "name": "Start agent watcher",
+      "keys": ["ctrl", "shift", "w"],
+      "command": "npm run watcher"
+    }
+  ],
+  "chords": {
+    "lead_key": "ctrl+k",
+    "chords": [
+      {
+        "name": "Setup skills system",
+        "keys": "shift+s",
+        "skill": "setup-skills"
+      },
+      {
+        "name": "Create MCP tool",
+        "keys": "m",
+        "skill": "setup-mcp"
+      },
+      {
+        "name": "Add workflow",
+        "keys": "w",
+        "skill": "add-workflow"
+      },
+      {
+        "name": "Sync agent state",
+        "keys": "s",
+        "skill": "sync-state"
+      }
+    ]
+  }
+}

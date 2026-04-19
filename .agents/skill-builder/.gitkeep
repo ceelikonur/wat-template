@@ -1,0 +1,7 @@
+# Skill builder directory
+# This directory contains:
+# - analyzer.ts: Pattern detection engine
+# - generator.ts: Skill template generator
+# - orchestrator.ts: CLI coordinator
+# - workflow.md: Detailed workflow documentation
+# - EXAMPLE.md: Complete working example
